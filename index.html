@@ -1,0 +1,2682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#F6F5F1" />
+  <title>Class 10 Revision Hub</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232C5282'/%3E%3Cpath d='M9 8h11a3 3 0 0 1 3 3v13H11a2 2 0 0 0-2 2V8z' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M9 24h14' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #F6F5F1;
+      --surface: #FFFFFF;
+      --surface-alt: #EFECE5;
+      --border: #E2DED3;
+      --ink: #1E242B;
+      --ink-muted: #5A6572;
+      --accent: #2C5282;
+      --accent-soft: #EBF1F8;
+      --done: #2F6F4E;
+      --done-soft: #E8F3EC;
+      --danger: #B42318;
+      --danger-soft: #FEF3F2;
+      --shadow: 0 1px 2px rgba(30, 36, 43, 0.06);
+      --radius: 12px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input, textarea, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+
+    /* ---------- LAYER 1: DECOY STUDY HUB ---------- */
+    .hub-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 245, 241, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hub-header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: default;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text { display: flex; flex-direction: column; min-width: 0; }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.15;
+    }
+
+    .brand-sub { font-size: 11px; color: var(--ink-muted); line-height: 1.2; }
+
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .hdr-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .hdr-btn:hover { background: var(--surface-alt); }
+    .hdr-btn.active { background: var(--accent-soft); border-color: #B7CCE4; color: var(--accent); }
+
+    .hdr-ed-btn {
+      height: 32px;
+      padding: 0 9px;
+      border: 1px solid var(--border);
+      background: transparent;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.01em;
+    }
+
+    .hdr-ed-btn:hover { background: var(--surface-alt); color: var(--ink); }
+
+    .hub-main { max-width: 780px; margin: 0 auto; padding: 14px 14px 48px; }
+
+    .timer-panel {
+      display: none;
+      margin-bottom: 14px;
+      padding: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .timer-panel.open { display: block; }
+
+    .timer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .timer-display {
+      font-family: var(--mono);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+      min-width: 96px;
+    }
+
+    .timer-presets, .timer-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .pill-btn {
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .pill-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .btn-primary {
+      height: 34px;
+      padding: 0 14px;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-secondary {
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .btn-secondary:hover { background: var(--surface-alt); }
+
+    .btn-danger {
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid #FECDCA;
+      border-radius: 8px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .search-wrap { position: relative; margin-bottom: 10px; }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.12); }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink-muted);
+      display: none;
+      place-items: center;
+      font-size: 16px;
+    }
+
+    .search-clear.visible { display: grid; }
+
+    .chips-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .chips-row::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex-shrink: 0;
+      height: 32px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .progress-bar-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .progress-track { flex: 1; height: 6px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--done); border-radius: 999px; transition: width 0.2s ease; }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin: 22px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cards-list { display: flex; flex-direction: column; gap: 9px; }
+
+    .rev-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .rev-card.revised { border-color: #C5DFD0; background: #FBFDFB; }
+
+    .rev-card-head { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; cursor: pointer; }
+    .rev-check-wrap { padding-top: 2px; display: flex; align-items: center; flex-shrink: 0; }
+    .rev-check { width: 18px; height: 18px; accent-color: var(--done); cursor: pointer; margin: 0; }
+    .rev-meta { flex: 1; min-width: 0; }
+    .rev-tag-row { display: flex; align-items: center; gap: 7px; margin-bottom: 3px; flex-wrap: wrap; }
+
+    .subject-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+    }
+
+    .subject-tag.math { background: #EBF1F8; color: #2C5282; }
+    .subject-tag.sci  { background: #E8F3EC; color: #266041; }
+    .subject-tag.eng  { background: #F5EEF8; color: #6B3F7C; }
+    .subject-tag.sst  { background: #FBF2E4; color: #8A5A1A; }
+
+    .rev-status { font-size: 11px; font-weight: 600; color: var(--done); }
+    .rev-title { font-size: 14.5px; font-weight: 700; color: var(--ink); margin: 0; line-height: 1.3; }
+    .rev-chevron { color: var(--ink-muted); font-size: 13px; transition: transform 0.18s ease; padding-top: 2px; flex-shrink: 0; }
+    .rev-card.expanded .rev-chevron { transform: rotate(180deg); }
+
+    .rev-body { display: none; padding: 0 14px 14px 42px; border-top: 1px dashed var(--border); }
+    .rev-card.expanded .rev-body { display: block; }
+    .rev-points { margin: 10px 0 0; padding-left: 17px; font-size: 13.5px; color: #2E3742; }
+    .rev-points li { margin-bottom: 5px; }
+
+    .formula-box {
+      margin-top: 10px;
+      padding: 9px 11px;
+      background: var(--bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 7px 7px 0;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--ink-muted);
+      font-size: 14px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .flash-card-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .flash-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .flash-stage {
+      min-height: 132px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .flash-stage.flipped { background: var(--accent-soft); border-color: #B7CCE4; }
+
+    .flash-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .flash-content { font-size: 16px; font-weight: 700; color: var(--ink); white-space: pre-wrap; }
+    .flash-stage.flipped .flash-content { font-family: var(--mono); font-size: 14.5px; color: var(--accent); }
+
+    .flash-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .flash-nav { display: flex; gap: 6px; }
+
+    /* ---------- STUDY SYNC MODAL ---------- */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(20, 26, 33, 0.45);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+    }
+
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .modal-title { font-size: 16px; font-weight: 700; margin: 0; }
+
+    .icon-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 20px;
+      line-height: 1;
+      color: var(--ink-muted);
+      display: grid;
+      place-items: center;
+    }
+
+    .icon-close:hover { background: var(--surface-alt); color: var(--ink); }
+    .modal-desc { margin: 0 0 14px; font-size: 13px; color: var(--ink-muted); }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-bottom: 14px;
+    }
+
+    .mode-tab {
+      height: 32px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .mode-tab.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+
+    .code-display-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .code-value { font-family: var(--mono); font-size: 22px; font-weight: 700; letter-spacing: 0.16em; color: var(--accent); }
+
+    .code-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: var(--mono);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 4px;
+      outline: none;
+    }
+
+    .code-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.12); }
+
+    .modal-error {
+      display: none;
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      background: var(--danger-soft);
+      border: 1px solid #FECDCA;
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    .modal-error.show { display: block; }
+    .modal-stack { display: flex; flex-direction: column; gap: 8px; }
+    .modal-divider { text-align: center; font-size: 11.5px; color: var(--ink-muted); margin: 10px 0 8px; }
+
+    /* ---------- LAYER 2: PRIVATE SESSION (INSTANT SWAP, NO TRANSITION) ---------- */
+    .chat-view {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      height: 100vh;
+      height: 100dvh;
+      background: #F4F5F7;
+      flex-direction: column;
+    }
+
+    .chat-view.open { display: flex; }
+
+    .chat-header {
+      flex-shrink: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .chat-peer-info { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #98A2B3; flex-shrink: 0; }
+    .status-dot.online { background: #16A34A; }
+    .status-dot.away   { background: #D97706; }
+
+    .chat-title-wrap { display: flex; flex-direction: column; min-width: 0; }
+    .chat-title { font-size: 14px; font-weight: 700; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chat-subtitle { font-size: 11.5px; color: var(--ink-muted); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .chat-hdr-btns { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+
+    .chat-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      line-height: 1;
+    }
+
+    .chat-icon-btn:hover { background: var(--surface-alt); }
+    .chat-exit-btn { border-color: var(--border); background: var(--bg); font-size: 20px; }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overscroll-behavior: contain;
+    }
+
+    .chat-empty-note {
+      margin: auto;
+      max-width: 280px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .msg-row { display: flex; flex-direction: column; max-width: 82%; }
+    .msg-row.mine { align-self: flex-end; align-items: flex-end; }
+    .msg-row.peer { align-self: flex-start; align-items: flex-start; }
+
+    .msg-bubble {
+      padding: 9px 12px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      line-height: 1.4;
+      white-space: pre-wrap;
+      word-break: break-word;
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+    }
+
+    .msg-row.mine .msg-bubble { background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
+    .msg-row.peer .msg-bubble { background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+
+    .msg-meta { margin-top: 3px; font-size: 11px; color: var(--ink-muted); display: flex; align-items: center; gap: 6px; padding: 0 2px; }
+    .msg-timer { font-family: var(--mono); font-weight: 700; color: #B45309; }
+
+    .typing-bar { min-height: 18px; padding: 0 14px 4px; font-size: 11.5px; color: var(--ink-muted); font-style: italic; flex-shrink: 0; }
+
+    .chat-composer {
+      flex-shrink: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 8px 10px max(10px, env(safe-area-inset-bottom));
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .chat-input {
+      flex: 1;
+      min-height: 40px;
+      max-height: 116px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--bg);
+      resize: none;
+      outline: none;
+      font-size: 14.5px;
+      line-height: 1.35;
+    }
+
+    .chat-input:focus { border-color: var(--accent); background: var(--surface); }
+
+    .send-btn {
+      width: 40px;
+      height: 40px;
+      border: none;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .send-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(20, 26, 33, 0.35);
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer-sheet {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border-radius: 16px 16px 0 0;
+      padding: 16px 16px max(20px, env(safe-area-inset-bottom));
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.14);
+    }
+
+    .drawer-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--surface-alt); }
+    .drawer-row:last-child { border-bottom: none; }
+    .drawer-label { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+    .drawer-sub { font-size: 11.5px; color: var(--ink-muted); }
+
+    .segmented { display: inline-flex; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 2px; gap: 2px; }
+    .seg-btn { border: none; background: transparent; border-radius: 6px; padding: 5px 9px; font-size: 12px; font-weight: 600; color: var(--ink-muted); }
+    .seg-btn.active { background: var(--surface); color: var(--accent); box-shadow: var(--shadow); }
+
+    .toggle { position: relative; width: 42px; height: 24px; flex-shrink: 0; }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider { position: absolute; inset: 0; background: #CBD2D9; border-radius: 999px; cursor: pointer; transition: background 0.15s ease; }
+    .toggle-slider::before { content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform 0.15s ease; }
+    .toggle input:checked + .toggle-slider { background: var(--accent); }
+    .toggle input:checked + .toggle-slider::before { transform: translateX(18px); }
+
+    .drawer-actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 12px; }
+
+    .room-code-pill {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      max-width: 175px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    .room-code-pill:hover { background: var(--surface-alt); }
+  </style>
+</head>
+<body>
+
+  <!-- ================= LAYER 1: DECOY STUDY HUB ================= -->
+  <div id="decoy-view">
+    <header class="hub-header">
+      <div class="hub-header-inner">
+        <div class="brand" id="hub-brand" aria-label="Class 10 Revision Hub">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Class 10 Revision Hub</span>
+            <span class="brand-sub">Board Formula &amp; Concept Notes</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="hdr-btn" id="timer-toggle-btn" aria-expanded="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="13" r="8"></circle>
+              <path d="M12 9v4l2 2"></path>
+              <path d="M9 2h6"></path>
+            </svg>
+            <span>Timer</span>
+          </button>
+          <button type="button" class="hdr-ed-btn" id="secret-ed-btn" aria-label="Edition 2026 notes sync">Ed. '26</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="hub-main">
+      <section class="timer-panel" id="timer-panel" aria-label="Focus Timer">
+        <div class="timer-row">
+          <div class="timer-display" id="timer-display">25:00</div>
+          <div class="timer-presets">
+            <button type="button" class="pill-btn" data-mins="15">15m</button>
+            <button type="button" class="pill-btn active" data-mins="25">25m</button>
+            <button type="button" class="pill-btn" data-mins="45">45m</button>
+          </div>
+          <div class="timer-controls">
+            <button type="button" class="btn-primary" id="timer-start-btn">Start</button>
+            <button type="button" class="btn-secondary" id="timer-reset-btn">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="search-wrap">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="search-input" class="search-input" placeholder="Search chapters, formulas, rules..." autocomplete="off" />
+        <button type="button" id="search-clear" class="search-clear" aria-label="Clear search">&times;</button>
+      </div>
+
+      <div class="chips-row" id="subject-chips" role="tablist" aria-label="Subjects">
+        <button type="button" class="chip active" data-subject="All">All (19)</button>
+        <button type="button" class="chip" data-subject="Mathematics">Mathematics</button>
+        <button type="button" class="chip" data-subject="Science">Science</button>
+        <button type="button" class="chip" data-subject="English">English</button>
+        <button type="button" class="chip" data-subject="Social Studies">Social Studies</button>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <span id="progress-label">0 / 19 revised</span>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <button type="button" class="pill-btn" id="clear-progress-btn" style="height:26px;font-size:11px;padding:0 9px;">Reset</button>
+      </div>
+
+      <section class="cards-list" id="cards-list" aria-label="Revision notes"></section>
+
+      <div class="section-title">
+        <span>Quick Formula Flip Cards</span>
+        <span id="flash-counter">1 / 8</span>
+      </div>
+      <section class="flash-card-wrap" aria-label="Quick formula flip cards">
+        <div class="flash-top">
+          <span id="flash-subject">Mathematics</span>
+          <span>Tap card to flip</span>
+        </div>
+        <div class="flash-stage" id="flash-stage" role="button" tabindex="0" aria-label="Flip flashcard">
+          <div class="flash-label" id="flash-label">Prompt</div>
+          <div class="flash-content" id="flash-content"></div>
+        </div>
+        <div class="flash-actions">
+          <div class="flash-nav">
+            <button type="button" class="btn-secondary" id="flash-prev-btn">Prev</button>
+            <button type="button" class="btn-primary" id="flash-flip-btn">Flip</button>
+            <button type="button" class="btn-secondary" id="flash-next-btn">Next</button>
+          </div>
+          <button type="button" class="btn-secondary" id="flash-shuffle-btn">Shuffle</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= STUDY SYNC ACCESS MODAL ================= -->
+  <div class="modal-backdrop" id="sync-modal" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title" id="sync-modal-title">Study Sync</h2>
+        <button type="button" class="icon-close" id="sync-modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <p class="modal-desc">Enter a shared code (6–20 letters or numbers) to open or join a session.</p>
+
+      <div class="mode-tabs">
+        <button type="button" class="mode-tab active" id="tab-join">Custom Code</button>
+        <button type="button" class="mode-tab" id="tab-generate">Random</button>
+      </div>
+
+      <div class="modal-error" id="sync-error"></div>
+
+      <div id="panel-join" class="modal-stack">
+        <input
+          type="text"
+          id="join-code-input"
+          class="code-input"
+          maxlength="20"
+          placeholder="ENTER CUSTOM CODE"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="characters"
+          spellcheck="false"
+        />
+        <button type="button" class="btn-primary" id="join-session-btn">Open Session</button>
+      </div>
+
+      <div id="panel-generate" class="modal-stack" style="display:none;">
+        <div class="code-display-box">
+          <span class="code-value" id="generated-code">------</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn-secondary" id="regen-code-btn" style="height:32px;padding:0 10px;font-size:12px;">New</button>
+            <button type="button" class="btn-secondary" id="copy-code-btn" style="height:32px;padding:0 10px;font-size:12px;">Copy</button>
+          </div>
+        </div>
+        <button type="button" class="btn-primary" id="start-generated-btn">Start Sync Session</button>
+      </div>
+
+      <div class="modal-divider">or test solo right now</div>
+      <button type="button" class="btn-secondary" id="demo-peer-btn" style="width:100%;">Try Demo Peer</button>
+    </div>
+  </div>
+
+  <!-- ================= LAYER 2: MINIMAL TWO-PERSON SESSION ================= -->
+  <div class="chat-view" id="chat-view" aria-label="Study Sync Session">
+    <header class="chat-header" id="chat-header">
+      <div class="chat-peer-info">
+        <span class="status-dot" id="peer-dot"></span>
+        <div class="chat-title-wrap">
+          <span class="chat-title" id="chat-header-title">Study Sync</span>
+          <span class="chat-subtitle" id="peer-status-text">Waiting for peer...</span>
+        </div>
+      </div>
+      <div class="chat-hdr-btns">
+        <button type="button" class="chat-icon-btn" id="drawer-open-btn" aria-label="Session options">&ctdot;</button>
+        <button type="button" class="chat-icon-btn chat-exit-btn" id="chat-exit-btn" aria-label="Exit to notes">&times;</button>
+      </div>
+    </header>
+
+    <main class="chat-messages" id="chat-messages"></main>
+    <div class="typing-bar" id="typing-bar"></div>
+
+    <form class="chat-composer" id="chat-form" autocomplete="off">
+      <textarea
+        id="chat-input"
+        class="chat-input"
+        rows="1"
+        placeholder="Write a message..."
+        autocomplete="off"
+        spellcheck="true"
+      ></textarea>
+      <button type="submit" class="send-btn" id="send-btn" aria-label="Send message">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </form>
+  </div>
+
+  <!-- Session Options Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" role="dialog" aria-modal="true" aria-label="Session settings">
+    <div class="drawer-sheet">
+      <div class="modal-head" style="margin-bottom:4px;">
+        <h3 class="modal-title" style="font-size:15px;">Session Controls</h3>
+        <button type="button" class="icon-close" id="drawer-close-btn" aria-label="Close controls">&times;</button>
+      </div>
+
+      <div class="drawer-row">
+        <div>
+          <div class="drawer-label">Session Code</div>
+          <div class="drawer-sub">Tap code to copy · Keep off URLs</div>
+        </div>
+        <button type="button" class="room-code-pill" id="drawer-room-code" title="Tap to copy">------</button>
+      </div>
+
+      <div class="drawer-row">
+        <div>
+          <div class="drawer-label">Delete After Seen</div>
+          <div class="drawer-sub">Messages wait until viewed</div>
+        </div>
+        <div class="segmented" id="wipe-mode-group">
+          <button type="button" class="seg-btn active" data-wipe="exit">On Exit</button>
+          <button type="button" class="seg-btn" data-wipe="30">30s</button>
+          <button type="button" class="seg-btn" data-wipe="120">2m</button>
+        </div>
+      </div>
+
+      <div class="drawer-row">
+        <div>
+          <div class="drawer-label">Quick Demo Peer</div>
+          <div class="drawer-sub">Simulate a second user locally</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="toggle-demo-peer" />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="drawer-row">
+        <div>
+          <div class="drawer-label">External Exit</div>
+          <div class="drawer-sub">Replace history with Wikipedia on manual exit</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="toggle-external-exit" />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="drawer-actions-row">
+        <button type="button" class="btn-secondary" id="clear-seen-btn">Clear Seen</button>
+        <button type="button" class="btn-danger" id="delete-session-btn">Delete Session</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* =========================================================
+       * 1. DECOY STUDY CONTENT (19 TOPICS + 8 FLIP CARDS)
+       * ========================================================= */
+      const REVISION_TOPICS = [
+        {
+          id: "math-1",
+          subject: "Mathematics",
+          tagClass: "math",
+          title: "Real Numbers: HCF, LCM & Irrationality",
+          points: [
+            "Fundamental Theorem of Arithmetic: every composite number can be expressed uniquely as a product of primes (up to order).",
+            "For any two positive integers a and b, HCF(a, b) × LCM(a, b) = a × b (note: does not hold directly for three numbers).",
+            "To prove √2 or √3 irrational, assume p/q in lowest terms, square both sides, and show p and q share a common factor."
+          ],
+          formula: "HCF(a, b) × LCM(a, b) = a × b\nIf prime p divides a², then p divides a."
+        },
+        {
+          id: "math-2",
+          subject: "Mathematics",
+          tagClass: "math",
+          title: "Polynomials & Quadratic Equations",
+          points: [
+            "For quadratic polynomial ax² + bx + c (a ≠ 0), zeroes α and β satisfy sum and product relations with coefficients.",
+            "Discriminant D = b² − 4ac decides the nature of roots: D > 0 (two distinct real), D = 0 (two equal real), D < 0 (no real roots).",
+            "Zeroes of y = p(x) on a graph correspond to the x-coordinates where the curve intersects the x-axis."
+          ],
+          formula: "α + β = −b/a   |   αβ = c/a\nx = (−b ± √(b² − 4ac)) / 2a"
+        },
+        {
+          id: "math-3",
+          subject: "Mathematics",
+          tagClass: "math",
+          title: "Arithmetic Progressions (AP)",
+          points: [
+            "An AP adds a constant common difference d between consecutive terms: a, a+d, a+2d, ...",
+            "Check if a list is an AP by verifying a₂ − a₁ = a₃ − a₂ = d.",
+            "If the last term l is given, the sum formula simplifies to n/2 × (first + last)."
+          ],
+          formula: "aₙ = a + (n − 1)d\nSₙ = (n / 2) [2a + (n − 1)d] = (n / 2)(a + l)"
+        },
+        {
+          id: "math-4",
+          subject: "Mathematics",
+          tagClass: "math",
+          title: "Triangles & Coordinate Geometry",
+          points: [
+            "Basic Proportionality Theorem (Thales): a line parallel to one side of a triangle divides the other two sides in the same ratio.",
+            "Similarity criteria: AAA (or AA), SAS, and SSS.",
+            "Midpoint formula is the special case of the section formula when the ratio m₁ : m₂ = 1 : 1."
+          ],
+          formula: "d = √[(x₂ − x₁)² + (y₂ − y₁)²]\nP(x, y) = ((m₁x₂ + m₂x₁)/(m₁+m₂), (m₁y₂ + m₂y₁)/(m₁+m₂))"
+        },
+        {
+          id: "math-5",
+          subject: "Mathematics",
+          tagClass: "math",
+          title: "Trigonometry, Circles & Statistics",
+          points: [
+            "Standard values: sin 0°=0, 30°=1/2, 45°=1/√2, 60°=√3/2, 90°=1 (cos reverses the sequence).",
+            "A tangent to a circle is perpendicular to the radius through the point of contact; tangents from an external point have equal length.",
+            "Empirical relation connects mean, median, and mode for grouped frequency distributions."
+          ],
+          formula: "sin²θ + cos²θ = 1  |  1 + tan²θ = sec²θ\n3 Median = Mode + 2 Mean"
+        },
+        {
+          id: "sci-1",
+          subject: "Science",
+          tagClass: "sci",
+          title: "Chemical Reactions, Acids, Bases & Salts",
+          points: [
+            "Types: combination, decomposition (thermal/electrolytic/photolytic), displacement, double displacement, and redox.",
+            "pH < 7 acidic, pH = 7 neutral, pH > 7 basic; tooth decay accelerates when mouth pH drops below 5.5.",
+            "Always add acid slowly to water while stirring—never water to concentrated acid (strongly exothermic)."
+          ],
+          formula: "Bleaching Powder: CaOCl₂   |   Baking Soda: NaHCO₃\nPlaster of Paris: CaSO₄ · ½H₂O"
+        },
+        {
+          id: "sci-2",
+          subject: "Science",
+          tagClass: "sci",
+          title: "Metals, Non-Metals & Carbon Compounds",
+          points: [
+            "Amphoteric oxides (Al₂O₃, ZnO) react with both acids and bases to form salt and water.",
+            "Carbon forms covalent bonds due to tetravalency and catenation (long chains, branches, rings).",
+            "Homologous series members differ by a −CH₂− unit (14 u mass) and share the same functional group."
+          ],
+          formula: "Alkanes: CₙH₂ₙ₊₂  |  Alkenes: CₙH₂ₙ  |  Alkynes: CₙH₂ₙ₋₂\nEsterification: Acid + Alcohol ⇌ Ester + Water"
+        },
+        {
+          id: "sci-3",
+          subject: "Science",
+          tagClass: "sci",
+          title: "Life Processes, Control & Heredity",
+          points: [
+            "Photosynthesis converts CO₂ and H₂O into glucose in chloroplasts using sunlight and chlorophyll.",
+            "Double circulation in humans separates oxygenated and deoxygenated blood through a 4-chambered heart.",
+            "Mendel's monohybrid cross yields phenotypic ratio 3:1 and genotypic ratio 1:2:1 in F₂."
+          ],
+          formula: "6CO₂ + 12H₂O → C₆H₁₂O₆ + 6O₂ + 6H₂O\nDihybrid F₂ Ratio: 9 : 3 : 3 : 1"
+        },
+        {
+          id: "sci-4",
+          subject: "Science",
+          tagClass: "sci",
+          title: "Light: Reflection, Refraction & Human Eye",
+          points: [
+            "New Cartesian Sign Convention: object distance u is always negative; concave mirror/lens has negative f.",
+            "Snell's Law: ratio of sine of incidence to sine of refraction is constant (refractive index n₂₁).",
+            "Myopia (near-sighted) is corrected with a concave lens; hypermetropia (far-sighted) with a convex lens."
+          ],
+          formula: "Mirror: 1/f = 1/v + 1/u   |   Lens: 1/f = 1/v − 1/u\nPower: P = 1 / f (in metres), unit: Dioptre (D)"
+        },
+        {
+          id: "sci-5",
+          subject: "Science",
+          tagClass: "sci",
+          title: "Electricity & Magnetic Effects",
+          points: [
+            "Series: same current, Rₑq = R₁ + R₂. Parallel: same potential difference, 1/Rₑq = 1/R₁ + 1/R₂.",
+            "Right-Hand Thumb Rule gives magnetic field direction around a straight current-carrying conductor.",
+            "Commercial unit of electrical energy is kilowatt-hour (kWh), commonly called 1 unit."
+          ],
+          formula: "V = IR  |  P = VI = I²R = V²/R  |  H = I²Rt\n1 kWh = 3.6 × 10⁶ J"
+        },
+        {
+          id: "eng-1",
+          subject: "English",
+          tagClass: "eng",
+          title: "Formal Letter & Analytical Paragraph",
+          points: [
+            "Letter order: Sender's address → Date → Receiver's address → Subject → Salutation → Body (3 short paras) → Complimentary close → Name.",
+            "Keep formal letters objective, polite, and free of contractions (write 'do not' instead of 'don't').",
+            "Analytical paragraph: introduce chart/trend, compare highs/lows with data figures, conclude with the overall takeaway."
+          ],
+          formula: "Word target: 100–120 words\nAvoid personal opinions unless explicitly asked."
+        },
+        {
+          id: "eng-2",
+          subject: "English",
+          tagClass: "eng",
+          title: "Tenses & Reported Speech",
+          points: [
+            "When the reporting verb is in past tense ('said', 'asked'), backshift: Present → Past, Past Simple → Past Perfect.",
+            "Pronouns and time words shift: today → that day, tomorrow → the next day, here → there, this → that.",
+            "For yes/no questions use 'if' or 'whether'; keep word order as subject + verb (no question mark)."
+          ],
+          formula: "She said, \"I am busy now.\"\n→ She said that she was busy then."
+        },
+        {
+          id: "eng-3",
+          subject: "English",
+          tagClass: "eng",
+          title: "Modals, Determiners & Subject–Verb Concord",
+          points: [
+            "Modals ('can, could, must, should, might') take the bare infinitive (V₁) without 'to' or '-s'.",
+            "Use 'much / little' with uncountable nouns and 'many / few' with countable plural nouns.",
+            "Singular subjects take singular verbs; words like 'each, everyone, neither' take singular verbs."
+          ],
+          formula: "Either the coach or the players ARE ready.\nNeither of the answers IS correct."
+        },
+        {
+          id: "eng-4",
+          subject: "English",
+          tagClass: "eng",
+          title: "First Flight Prose & Poetry Themes",
+          points: [
+            "A Letter to God: blind faith vs. quiet human compassion and irony in the postmaster's act.",
+            "Nelson Mandela: courage is triumph over fear; twin obligations to family and community.",
+            "Dust of Snow / Fire and Ice: brief moments shift mood; unchecked desire and hatred carry destructive power."
+          ],
+          formula: "Poetic devices to check:\nMetaphor, Alliteration, Enjambment, Personification, Irony."
+        },
+        {
+          id: "sst-1",
+          subject: "Social Studies",
+          tagClass: "sst",
+          title: "Nationalism in Europe & India",
+          points: [
+            "Napoleonic Code (1804) abolished feudal privileges, ensured equality before law, and unified weights/measures.",
+            "Non-Cooperation Movement (1920–22) paused after the Chauri Chaura incident in February 1922.",
+            "Civil Disobedience began with the Dandi Salt March (12 March – 6 April 1930) against the salt monopoly."
+          ],
+          formula: "Key timeline:\n1815 Vienna | 1848 Revolutions | 1919 Jallianwala Bagh | 1931 Gandhi–Irwin Pact"
+        },
+        {
+          id: "sst-2",
+          subject: "Social Studies",
+          tagClass: "sst",
+          title: "Resources, Water & Agriculture",
+          points: [
+            "Alluvial soil (fertile river plains) suits wheat/rice; Black/Regur soil holds moisture well for cotton.",
+            "Rabi crops (sown Oct–Dec, harvested Apr–Jun): wheat, barley, mustard. Kharif (monsoon): paddy, maize, cotton.",
+            "Zaid is the brief summer season between Rabi and Kharif (watermelon, cucumber, fodder crops)."
+          ],
+          formula: "Soil conservation: Contour ploughing, Terrace farming, Strip cropping, Shelter belts."
+        },
+        {
+          id: "sst-3",
+          subject: "Social Studies",
+          tagClass: "sst",
+          title: "Power Sharing, Federalism & Parties",
+          points: [
+            "Horizontal sharing: legislature, executive, judiciary (checks and balances). Vertical: Union, State, Local governments.",
+            "Seventh Schedule lists: Union List (defence, banking), State List (police, agriculture), Concurrent List (education, forests).",
+            "73rd & 74th Amendments (1992) strengthened Panchayati Raj and municipal local self-government."
+          ],
+          formula: "Coming together federation: USA, Australia\nHolding together federation: India, Belgium"
+        },
+        {
+          id: "sst-4",
+          subject: "Social Studies",
+          tagClass: "sst",
+          title: "Sectors of the Indian Economy",
+          points: [
+            "Primary (extraction/farming), Secondary (manufacturing/industrial), Tertiary (services/support).",
+            "Disguised unemployment occurs when extra workers add little or zero extra output—common in agriculture.",
+            "Organised sector offers fixed hours, formal contracts, and benefits; unorganised lacks steady security."
+          ],
+          formula: "GDP = value of ALL FINAL goods & services\nproduced within a country in a given year."
+        },
+        {
+          id: "sst-5",
+          subject: "Social Studies",
+          tagClass: "sst",
+          title: "Money, Credit & Globalization",
+          points: [
+            "Money removes the 'double coincidence of wants' problem inherent in barter trade.",
+            "Formal credit (banks, cooperatives) is supervised by the RBI; informal lenders often charge high interest.",
+            "Collateral is an asset pledged by the borrower until full repayment; SHGs help pool small rural savings."
+          ],
+          formula: "Terms of credit:\nInterest rate + Collateral + Documentation + Mode of repayment"
+        }
+      ];
+
+      const FLIP_CARDS = [
+        { subject: "Mathematics", q: "Quadratic Formula (roots of ax² + bx + c = 0)", a: "x = (−b ± √(b² − 4ac)) / 2a" },
+        { subject: "Mathematics", q: "Sum of first n terms of an AP", a: "Sₙ = (n/2) [2a + (n − 1)d]\nor (n/2)(a + l)" },
+        { subject: "Mathematics", q: "Distance between (x₁, y₁) and (x₂, y₂)", a: "d = √[(x₂ − x₁)² + (y₂ − y₁)²]" },
+        { subject: "Mathematics", q: "Section Formula (internal ratio m₁ : m₂)", a: "((m₁x₂ + m₂x₁)/(m₁+m₂),\n (m₁y₂ + m₂y₁)/(m₁+m₂))" },
+        { subject: "Mathematics", q: "Three Pythagorean Trigonometric Identities", a: "sin²θ + cos²θ = 1\n1 + tan²θ = sec²θ\n1 + cot²θ = cosec²θ" },
+        { subject: "Science", q: "Mirror Formula & Magnification", a: "1/f = 1/v + 1/u\nm = h'/h = −v/u" },
+        { subject: "Science", q: "Lens Formula & Power of a Lens", a: "1/f = 1/v − 1/u\nP = 1 / f (metres), unit: Dioptre" },
+        { subject: "Science", q: "Ohm's Law & Electrical Power Forms", a: "V = IR\nP = VI = I²R = V²/R" }
+      ];
+
+      /* =========================================================
+       * 2. CONFIG & CONSTANTS
+       * ========================================================= */
+      const PROGRESS_STORAGE_KEY = "c10_revised_ids_v1";
+      const EXTERNAL_EXIT_URL = "https://en.wikipedia.org/wiki/CBSE_Class_10";
+      const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // Excludes 0/O/1/I
+      const STALE_MESSAGE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
+      const DEMO_REPLIES = [
+        "Got it, reading through now.",
+        "Yep, that makes sense.",
+        "Wait—hold on for a sec, checking Q14.",
+        "Alright, I'm still here.",
+        "Same, web apps kept lagging today."
+      ];
+
+      const FIREBASE_SDK_VERSION = "13.5.1";
+      const FIREBASE_CONFIG = {
+        apiKey: "AIzaSyBSUfXa442JNcln1VCz0WW39z8DC8P3Ca8",
+        authDomain: "class10-notes-sync.firebaseapp.com",
+        databaseURL: "https://class10-notes-sync-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "class10-notes-sync",
+        storageBucket: "class10-notes-sync.firebasestorage.app",
+        messagingSenderId: "222150105292",
+        appId: "1:222150105292:web:29e11712c41916586f8a69"
+      };
+
+      /* =========================================================
+       * 3. STUDY HUB STATE & RENDERING
+       * ========================================================= */
+      const hubState = {
+        subject: "All",
+        search: "",
+        expanded: new Set(),
+        revised: loadRevisedSet(),
+        flashIndex: 0,
+        flashOrder: FLIP_CARDS.map((_, idx) => idx),
+        flashFlipped: false,
+        timerSecs: 25 * 60,
+        timerTotal: 25 * 60,
+        timerRunning: false,
+        timerHandle: null,
+        titleTaps: []
+      };
+
+      function loadRevisedSet() {
+        try {
+          const raw = localStorage.getItem(PROGRESS_STORAGE_KEY);
+          if (!raw) return new Set();
+          const arr = JSON.parse(raw);
+          return new Set(Array.isArray(arr) ? arr : []);
+        } catch {
+          return new Set();
+        }
+      }
+
+      function saveRevisedSet() {
+        try {
+          localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify([...hubState.revised]));
+        } catch {}
+      }
+
+      const cardsListEl = document.getElementById("cards-list");
+      const progressLabelEl = document.getElementById("progress-label");
+      const progressFillEl = document.getElementById("progress-fill");
+      const searchInputEl = document.getElementById("search-input");
+      const searchClearEl = document.getElementById("search-clear");
+
+      function renderRevisionCards() {
+        const q = hubState.search.trim().toLowerCase();
+        const filtered = REVISION_TOPICS.filter((item) => {
+          const matchSub = hubState.subject === "All" || item.subject === hubState.subject;
+          if (!matchSub) return false;
+          if (!q) return true;
+          return (
+            item.title.toLowerCase().includes(q) ||
+            item.subject.toLowerCase().includes(q) ||
+            item.formula.toLowerCase().includes(q) ||
+            item.points.some((p) => p.toLowerCase().includes(q))
+          );
+        });
+
+        cardsListEl.textContent = "";
+        if (filtered.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "No notes match that search.";
+          cardsListEl.appendChild(empty);
+          updateProgressBar();
+          return;
+        }
+
+        filtered.forEach((item) => {
+          const isRevised = hubState.revised.has(item.id);
+          const isExpanded = hubState.expanded.has(item.id);
+
+          const card = document.createElement("article");
+          card.className = "rev-card" + (isRevised ? " revised" : "") + (isExpanded ? " expanded" : "");
+
+          const head = document.createElement("div");
+          head.className = "rev-card-head";
+
+          const checkWrap = document.createElement("div");
+          checkWrap.className = "rev-check-wrap";
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.className = "rev-check";
+          checkbox.checked = isRevised;
+          checkbox.setAttribute("aria-label", "Mark " + item.title + " as revised");
+          checkbox.addEventListener("click", (e) => e.stopPropagation());
+          checkbox.addEventListener("change", () => {
+            if (checkbox.checked) hubState.revised.add(item.id);
+            else hubState.revised.delete(item.id);
+            saveRevisedSet();
+            renderRevisionCards();
+          });
+          checkWrap.appendChild(checkbox);
+
+          const meta = document.createElement("div");
+          meta.className = "rev-meta";
+
+          const tagRow = document.createElement("div");
+          tagRow.className = "rev-tag-row";
+          const tag = document.createElement("span");
+          tag.className = "subject-tag " + item.tagClass;
+          tag.textContent = item.subject;
+          tagRow.appendChild(tag);
+          if (isRevised) {
+            const st = document.createElement("span");
+            st.className = "rev-status";
+            st.textContent = "Revised";
+            tagRow.appendChild(st);
+          }
+
+          const title = document.createElement("h3");
+          title.className = "rev-title";
+          title.textContent = item.title;
+
+          meta.appendChild(tagRow);
+          meta.appendChild(title);
+
+          const chev = document.createElement("span");
+          chev.className = "rev-chevron";
+          chev.textContent = "▾";
+
+          head.appendChild(checkWrap);
+          head.appendChild(meta);
+          head.appendChild(chev);
+          head.addEventListener("click", () => {
+            if (hubState.expanded.has(item.id)) hubState.expanded.delete(item.id);
+            else hubState.expanded.add(item.id);
+            card.classList.toggle("expanded");
+          });
+
+          const body = document.createElement("div");
+          body.className = "rev-body";
+
+          const ul = document.createElement("ul");
+          ul.className = "rev-points";
+          item.points.forEach((pt) => {
+            const li = document.createElement("li");
+            li.textContent = pt;
+            ul.appendChild(li);
+          });
+          body.appendChild(ul);
+
+          if (item.formula) {
+            const fb = document.createElement("div");
+            fb.className = "formula-box";
+            fb.textContent = item.formula;
+            body.appendChild(fb);
+          }
+
+          card.appendChild(head);
+          card.appendChild(body);
+          cardsListEl.appendChild(card);
+        });
+
+        updateProgressBar();
+      }
+
+      function updateProgressBar() {
+        const done = hubState.revised.size;
+        const total = REVISION_TOPICS.length;
+        progressLabelEl.textContent = done + " / " + total + " revised";
+        progressFillEl.style.width = Math.round((done / total) * 100) + "%";
+      }
+
+      document.getElementById("subject-chips").addEventListener("click", (e) => {
+        const btn = e.target.closest(".chip");
+        if (!btn) return;
+        hubState.subject = btn.dataset.subject;
+        document.querySelectorAll("#subject-chips .chip").forEach((c) => c.classList.remove("active"));
+        btn.classList.add("active");
+        renderRevisionCards();
+      });
+
+      searchInputEl.addEventListener("input", () => {
+        hubState.search = searchInputEl.value;
+        searchClearEl.classList.toggle("visible", hubState.search.length > 0);
+        renderRevisionCards();
+      });
+
+      searchClearEl.addEventListener("click", () => {
+        searchInputEl.value = "";
+        hubState.search = "";
+        searchClearEl.classList.remove("visible");
+        renderRevisionCards();
+      });
+
+      document.getElementById("clear-progress-btn").addEventListener("click", () => {
+        hubState.revised.clear();
+        saveRevisedSet();
+        renderRevisionCards();
+      });
+
+      const timerPanel = document.getElementById("timer-panel");
+      const timerToggleBtn = document.getElementById("timer-toggle-btn");
+      const timerDisplay = document.getElementById("timer-display");
+      const timerStartBtn = document.getElementById("timer-start-btn");
+
+      function formatTimer(secs) {
+        const m = Math.floor(secs / 60);
+        const s = secs % 60;
+        return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      }
+
+      function syncTimerUI() {
+        timerDisplay.textContent = formatTimer(hubState.timerSecs);
+        timerStartBtn.textContent = hubState.timerRunning ? "Pause" : "Start";
+      }
+
+      function stopTimer() {
+        if (hubState.timerHandle) {
+          clearInterval(hubState.timerHandle);
+          hubState.timerHandle = null;
+        }
+        hubState.timerRunning = false;
+        syncTimerUI();
+      }
+
+      timerToggleBtn.addEventListener("click", () => {
+        const open = timerPanel.classList.toggle("open");
+        timerToggleBtn.classList.toggle("active", open);
+        timerToggleBtn.setAttribute("aria-expanded", String(open));
+      });
+
+      document.querySelectorAll(".timer-presets .pill-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          stopTimer();
+          document.querySelectorAll(".timer-presets .pill-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const mins = Number(btn.dataset.mins);
+          hubState.timerTotal = mins * 60;
+          hubState.timerSecs = hubState.timerTotal;
+          syncTimerUI();
+        });
+      });
+
+      timerStartBtn.addEventListener("click", () => {
+        if (hubState.timerRunning) { stopTimer(); return; }
+        if (hubState.timerSecs <= 0) hubState.timerSecs = hubState.timerTotal;
+        hubState.timerRunning = true;
+        syncTimerUI();
+        hubState.timerHandle = setInterval(() => {
+          hubState.timerSecs -= 1;
+          if (hubState.timerSecs <= 0) {
+            hubState.timerSecs = 0;
+            stopTimer();
+          } else {
+            syncTimerUI();
+          }
+        }, 1000);
+      });
+
+      document.getElementById("timer-reset-btn").addEventListener("click", () => {
+        stopTimer();
+        hubState.timerSecs = hubState.timerTotal;
+        syncTimerUI();
+      });
+
+      const flashStage = document.getElementById("flash-stage");
+      const flashLabel = document.getElementById("flash-label");
+      const flashContent = document.getElementById("flash-content");
+      const flashSubject = document.getElementById("flash-subject");
+      const flashCounter = document.getElementById("flash-counter");
+
+      function renderFlashCard() {
+        const idx = hubState.flashOrder[hubState.flashIndex];
+        const card = FLIP_CARDS[idx];
+        flashSubject.textContent = card.subject;
+        flashCounter.textContent = (hubState.flashIndex + 1) + " / " + FLIP_CARDS.length;
+        flashStage.classList.toggle("flipped", hubState.flashFlipped);
+        flashLabel.textContent = hubState.flashFlipped ? "Formula / Rule" : "Prompt";
+        flashContent.textContent = hubState.flashFlipped ? card.a : card.q;
+      }
+
+      function toggleFlip() {
+        hubState.flashFlipped = !hubState.flashFlipped;
+        renderFlashCard();
+      }
+
+      flashStage.addEventListener("click", toggleFlip);
+      flashStage.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleFlip(); }
+      });
+      document.getElementById("flash-flip-btn").addEventListener("click", toggleFlip);
+      document.getElementById("flash-prev-btn").addEventListener("click", () => {
+        hubState.flashIndex = (hubState.flashIndex - 1 + hubState.flashOrder.length) % hubState.flashOrder.length;
+        hubState.flashFlipped = false;
+        renderFlashCard();
+      });
+      document.getElementById("flash-next-btn").addEventListener("click", () => {
+        hubState.flashIndex = (hubState.flashIndex + 1) % hubState.flashOrder.length;
+        hubState.flashFlipped = false;
+        renderFlashCard();
+      });
+      document.getElementById("flash-shuffle-btn").addEventListener("click", () => {
+        const arr = [...hubState.flashOrder];
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        hubState.flashOrder = arr;
+        hubState.flashIndex = 0;
+        hubState.flashFlipped = false;
+        renderFlashCard();
+      });
+
+      renderRevisionCards();
+      renderFlashCard();
+      syncTimerUI();
+
+      /* =========================================================
+       * 4. WEB CRYPTO HELPERS (PBKDF2 + AES-GCM + SHA-256)
+       * ========================================================= */
+      function hasWebCrypto() {
+        return !!(window.crypto && window.crypto.subtle && window.TextEncoder && window.TextDecoder);
+      }
+
+      function bufToBase64(buf) {
+        const bytes = new Uint8Array(buf);
+        let binary = "";
+        for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+        return btoa(binary);
+      }
+
+      function base64ToBuf(b64) {
+        const binary = atob(b64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return bytes.buffer;
+      }
+
+      async function sha256Hex(str) {
+        const enc = new TextEncoder().encode(str);
+        const digest = await crypto.subtle.digest("SHA-256", enc);
+        return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+
+      async function deriveRoomKey(roomCode) {
+        const enc = new TextEncoder();
+        const keyMaterial = await crypto.subtle.importKey("raw", enc.encode(roomCode), "PBKDF2", false, ["deriveKey"]);
+        const salt = enc.encode("c10-sync-salt-v1:" + roomCode);
+        return crypto.subtle.deriveKey(
+          { name: "PBKDF2", salt, iterations: 100000, hash: "SHA-256" },
+          keyMaterial,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["encrypt", "decrypt"]
+        );
+      }
+
+      async function encryptMessage(cryptoKey, plaintext) {
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const encoded = new TextEncoder().encode(plaintext);
+        const cipherBuf = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, cryptoKey, encoded);
+        return { cipher: bufToBase64(cipherBuf), iv: bufToBase64(iv.buffer) };
+      }
+
+      async function decryptMessage(cryptoKey, cipherB64, ivB64) {
+        const plainBuf = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: new Uint8Array(base64ToBuf(ivB64)) },
+          cryptoKey,
+          base64ToBuf(cipherB64)
+        );
+        return new TextDecoder().decode(plainBuf);
+      }
+
+      function randomCode(len = 6) {
+        const bytes = new Uint8Array(len);
+        crypto.getRandomValues(bytes);
+        let out = "";
+        for (let i = 0; i < len; i++) out += CODE_ALPHABET[bytes[i] % CODE_ALPHABET.length];
+        return out;
+      }
+
+      function makeId() {
+        if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+        return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+      }
+
+      // --- DROP-IN REAL-TIME ADAPTER (FIREBASE REALTIME DATABASE) ---
+      function createRealtimeAdapter() {
+        let fb = null;
+        let listener = null;
+        let currentRoomHash = null;
+        let currentUid = null;
+        let myPresenceRef = null;
+        let unsubs = [];
+        let serverTimeOffset = 0;
+        let isClosed = true;
+        let joinSeq = 0;
+        let knownMessages = new Map();
+
+        function emit(evt) {
+          if (listener) listener(evt);
+        }
+
+        function now() {
+          return Date.now() + serverTimeOffset;
+        }
+
+        function detachListeners() {
+          unsubs.forEach((fn) => {
+            try { fn(); } catch {}
+          });
+          unsubs = [];
+        }
+
+        async function ensureFirebase() {
+          if (location.protocol === "file:") {
+            throw new Error("Open via VS Code Live Server (http://127.0.0.1) or HTTPS — Firebase cannot run from file://.");
+          }
+          if (!fb) {
+            const base = `https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}`;
+            const [appMod, authMod, dbMod] = await Promise.all([
+              import(`${base}/firebase-app.js`),
+              import(`${base}/firebase-auth.js`),
+              import(`${base}/firebase-database.js`)
+            ]);
+            const app = appMod.initializeApp(FIREBASE_CONFIG);
+            const auth = authMod.getAuth(app);
+            const db = dbMod.getDatabase(app);
+            fb = { app, auth, db, authMod, dbMod };
+          }
+          if (!fb.auth.currentUser) {
+            await fb.authMod.signInAnonymously(fb.auth);
+          }
+          currentUid = fb.auth.currentUser.uid;
+          return fb;
+        }
+
+        function formatFirebaseError(err) {
+          const code = (err && err.code) || "";
+          const msg = (err && err.message) || "";
+          if (code.includes("operation-not-allowed")) {
+            return "Enable Anonymous Authentication in Firebase Console first.";
+          }
+          if (code.includes("permission-denied") || msg.toLowerCase().includes("permission_denied")) {
+            return "Permission denied — check that your Realtime Database Security Rules are published.";
+          }
+          if (code.includes("network-request-failed")) {
+            return "Network error — check internet connection and try again.";
+          }
+          return msg || "Could not connect to Firebase.";
+        }
+
+        async function tryClaimSlot(dbMod, db, roomHash, slotName, uid) {
+          const slotRef = dbMod.ref(db, `rooms/${roomHash}/slots/${slotName}`);
+          try {
+            const res = await dbMod.runTransaction(slotRef, (curr) => {
+              if (curr === null || curr === uid) return uid;
+              return undefined;
+            });
+            return res.committed && res.snapshot.val() === uid;
+          } catch {
+            return false;
+          }
+        }
+
+        return {
+          now,
+          onEvent(cb) {
+            listener = cb;
+          },
+
+          async join(roomHash) {
+            const mySeq = ++joinSeq;
+            this.leave("away");
+            joinSeq = mySeq;
+
+            let ready;
+            try {
+              ready = await ensureFirebase();
+            } catch (err) {
+              return { ok: false, error: formatFirebaseError(err) };
+            }
+            if (joinSeq !== mySeq) return { ok: false, error: "Connection cancelled." };
+
+            const { db, dbMod } = ready;
+            const uid = currentUid;
+            const slotsRef = dbMod.ref(db, `rooms/${roomHash}/slots`);
+
+            let slotsSnap;
+            try {
+              slotsSnap = await dbMod.get(slotsRef);
+            } catch (err) {
+              return { ok: false, error: formatFirebaseError(err) };
+            }
+            if (joinSeq !== mySeq) return { ok: false, error: "Connection cancelled." };
+
+            const slots = slotsSnap.val() || {};
+            let claimed = slots.a === uid || slots.b === uid;
+
+            if (!claimed && !slots.a) {
+              claimed = await tryClaimSlot(dbMod, db, roomHash, "a", uid);
+            }
+            if (!claimed && !slots.b) {
+              claimed = await tryClaimSlot(dbMod, db, roomHash, "b", uid);
+            }
+            if (!claimed) {
+              try {
+                const recheck = (await dbMod.get(slotsRef)).val() || {};
+                if (recheck.a === uid || recheck.b === uid) {
+                  claimed = true;
+                } else if (!recheck.a) {
+                  claimed = await tryClaimSlot(dbMod, db, roomHash, "a", uid);
+                } else if (!recheck.b) {
+                  claimed = await tryClaimSlot(dbMod, db, roomHash, "b", uid);
+                }
+              } catch (err) {
+                return { ok: false, error: formatFirebaseError(err) };
+              }
+            }
+            if (joinSeq !== mySeq) return { ok: false, error: "Connection cancelled." };
+
+            if (!claimed) {
+              return { ok: false, error: "Session full (2/2)" };
+            }
+
+            currentRoomHash = roomHash;
+            isClosed = false;
+            knownMessages.clear();
+            myPresenceRef = dbMod.ref(db, `rooms/${roomHash}/presence/${uid}`);
+
+            const offsetRef = dbMod.ref(db, ".info/serverTimeOffset");
+            unsubs.push(
+              dbMod.onValue(offsetRef, (snap) => {
+                serverTimeOffset = snap.val() || 0;
+              })
+            );
+
+            const connectedRef = dbMod.ref(db, ".info/connected");
+            unsubs.push(
+              dbMod.onValue(connectedRef, (snap) => {
+                if (snap.val() === true && !isClosed && myPresenceRef) {
+                  dbMod.onDisconnect(myPresenceRef).set({
+                    status: "away",
+                    typing: false,
+                    lastSeen: dbMod.serverTimestamp()
+                  }).catch(() => {});
+                  dbMod.set(myPresenceRef, {
+                    status: "online",
+                    typing: false,
+                    lastSeen: dbMod.serverTimestamp()
+                  }).catch(() => {});
+                }
+              })
+            );
+
+            unsubs.push(
+              dbMod.onValue(slotsRef, (snap) => {
+                if (isClosed) return;
+                if (!snap.exists()) {
+                  emit({ type: "delete_session" });
+                }
+              })
+            );
+
+            const presenceRef = dbMod.ref(db, `rooms/${roomHash}/presence`);
+            unsubs.push(
+              dbMod.onValue(presenceRef, (snap) => {
+                if (isClosed) return;
+                const val = snap.val() || {};
+                const peers = Object.entries(val).filter(([id]) => id !== uid);
+                if (peers.length === 0) {
+                  emit({ type: "peer_status", status: "waiting" });
+                  emit({ type: "typing", isTyping: false });
+                  return;
+                }
+                const onlinePeer = peers.find(([, info]) => info && info.status === "online");
+                if (onlinePeer) {
+                  emit({ type: "peer_status", status: "online" });
+                  emit({ type: "typing", isTyping: !!onlinePeer[1].typing });
+                } else {
+                  emit({ type: "peer_status", status: "away" });
+                  emit({ type: "typing", isTyping: false });
+                }
+              })
+            );
+
+            const wipeModeRef = dbMod.ref(db, `rooms/${roomHash}/wipeMode`);
+            unsubs.push(
+              dbMod.onValue(wipeModeRef, (snap) => {
+                if (isClosed) return;
+                const mode = snap.val();
+                if (["exit", "30", "120"].includes(mode)) {
+                  emit({ type: "wipe_mode", mode });
+                }
+              })
+            );
+
+            const messagesRef = dbMod.ref(db, `rooms/${roomHash}/messages`);
+            unsubs.push(
+              dbMod.onValue(messagesRef, (snap) => {
+                if (isClosed) return;
+                const val = snap.val() || {};
+                const serverIds = new Set(Object.keys(val));
+                const staleIds = [];
+                const removedIds = [];
+                const currentServerMs = now();
+
+                for (const id of [...knownMessages.keys()]) {
+                  if (!serverIds.has(id)) {
+                    knownMessages.delete(id);
+                    removedIds.push(id);
+                  }
+                }
+                if (removedIds.length > 0) {
+                  emit({ type: "clear_seen", msgIds: removedIds });
+                }
+
+                const entries = Object.entries(val).sort(
+                  (a, b) => ((a[1] && a[1].sentAt) || 0) - ((b[1] && b[1].sentAt) || 0)
+                );
+
+                for (const [id, m] of entries) {
+                  if (!m || !m.cipher || !m.iv || !m.senderId) continue;
+                  const sentAt = typeof m.sentAt === "number" ? m.sentAt : currentServerMs;
+                  if (currentServerMs - sentAt > STALE_MESSAGE_TTL_MS) {
+                    staleIds.push(id);
+                    continue;
+                  }
+                  const seenAt = typeof m.seenAt === "number" ? m.seenAt : null;
+                  if (!knownMessages.has(id)) {
+                    knownMessages.set(id, { seenAt });
+                    emit({
+                      type: "message",
+                      msg: { id, senderId: m.senderId, cipher: m.cipher, iv: m.iv, sentAt, seenAt }
+                    });
+                  } else {
+                    const prev = knownMessages.get(id);
+                    if (seenAt !== null && prev.seenAt !== seenAt) {
+                      prev.seenAt = seenAt;
+                      emit({ type: "seen", msgIds: [id], seenAt });
+                    }
+                  }
+                }
+
+                if (staleIds.length > 0) {
+                  const updates = {};
+                  staleIds.forEach((id) => { updates[id] = null; });
+                  dbMod.update(messagesRef, updates).catch(() => {});
+                }
+              })
+            );
+
+            return { ok: true, uid };
+          },
+
+          sendMessage(payload) {
+            if (!fb || !currentRoomHash || isClosed) return;
+            const { db, dbMod } = fb;
+            const msgRef = dbMod.ref(db, `rooms/${currentRoomHash}/messages/${payload.id}`);
+            dbMod.set(msgRef, {
+              senderId: currentUid,
+              cipher: payload.cipher,
+              iv: payload.iv,
+              sentAt: dbMod.serverTimestamp()
+            }).catch(() => {});
+          },
+
+          sendSeen(msgIds) {
+            if (!fb || !currentRoomHash || isClosed || !msgIds.length) return;
+            const { db, dbMod } = fb;
+            const updates = {};
+            msgIds.forEach((id) => { updates[`${id}/seenAt`] = dbMod.serverTimestamp(); });
+            dbMod.update(dbMod.ref(db, `rooms/${currentRoomHash}/messages`), updates).catch(() => {});
+          },
+
+          sendTyping(isTyping) {
+            if (!fb || !myPresenceRef || isClosed) return;
+            const { dbMod } = fb;
+            dbMod.update(myPresenceRef, {
+              typing: !!isTyping,
+              lastSeen: dbMod.serverTimestamp()
+            }).catch(() => {});
+          },
+
+          sendWipeMode(mode) {
+            if (!fb || !currentRoomHash || isClosed) return;
+            const { db, dbMod } = fb;
+            dbMod.set(dbMod.ref(db, `rooms/${currentRoomHash}/wipeMode`), mode).catch(() => {});
+          },
+
+          sendClearSeen(msgIds) {
+            if (!fb || !currentRoomHash || isClosed || !msgIds.length) return;
+            const { db, dbMod } = fb;
+            const updates = {};
+            msgIds.forEach((id) => { updates[id] = null; });
+            dbMod.update(dbMod.ref(db, `rooms/${currentRoomHash}/messages`), updates).catch(() => {});
+          },
+
+          sendDeleteSession() {
+            if (!fb || !currentRoomHash) return;
+            joinSeq++;
+            const { db, dbMod } = fb;
+            const roomRef = dbMod.ref(db, `rooms/${currentRoomHash}`);
+            const pRef = myPresenceRef;
+            isClosed = true;
+            detachListeners();
+            if (pRef) dbMod.onDisconnect(pRef).cancel().catch(() => {});
+            currentRoomHash = null;
+            myPresenceRef = null;
+            knownMessages.clear();
+            dbMod.remove(roomRef).catch(() => {});
+          },
+
+          leave(status = "away") {
+            joinSeq++;
+            const wasActive = !isClosed && fb && myPresenceRef;
+            const pRef = myPresenceRef;
+            isClosed = true;
+            detachListeners();
+            if (wasActive && pRef) {
+              const { dbMod } = fb;
+              dbMod.onDisconnect(pRef).cancel().catch(() => {});
+              dbMod.set(pRef, {
+                status,
+                typing: false,
+                lastSeen: dbMod.serverTimestamp()
+              }).catch(() => {});
+            }
+            currentRoomHash = null;
+            myPresenceRef = null;
+            knownMessages.clear();
+          }
+        };
+      }
+      // --- END DROP-IN REAL-TIME ADAPTER ---
+
+      /* =========================================================
+       * 5. SESSION STATE & UI CONTROLLER
+       * ========================================================= */
+      const adapter = createRealtimeAdapter();
+
+      const session = {
+        view: "decoy",
+        roomCode: "",
+        roomHash: "",
+        cryptoKey: null,
+        myPeerId: makeId(),
+        demoPeerOn: false,
+        externalExit: false,
+        wipeMode: "exit",
+        messages: [],
+        peerStatus: "waiting",
+        peerTyping: false,
+        countdownHandle: null,
+        typingSendTimer: null,
+        isTypingSent: false,
+        demoReplyTimer: null,
+        demoSeenTimer: null
+      };
+
+      const decoyView = document.getElementById("decoy-view");
+      const syncModal = document.getElementById("sync-modal");
+      const syncErrorEl = document.getElementById("sync-error");
+      const generatedCodeEl = document.getElementById("generated-code");
+      const joinCodeInput = document.getElementById("join-code-input");
+      const startGeneratedBtn = document.getElementById("start-generated-btn");
+      const joinSessionBtn = document.getElementById("join-session-btn");
+      const tabGenerate = document.getElementById("tab-generate");
+      const tabJoin = document.getElementById("tab-join");
+      const panelGenerate = document.getElementById("panel-generate");
+      const panelJoin = document.getElementById("panel-join");
+      const chatView = document.getElementById("chat-view");
+      const chatHeader = document.getElementById("chat-header");
+      const chatMessagesEl = document.getElementById("chat-messages");
+      const chatInput = document.getElementById("chat-input");
+      const typingBar = document.getElementById("typing-bar");
+      const peerDot = document.getElementById("peer-dot");
+      const peerStatusText = document.getElementById("peer-status-text");
+      const drawerBackdrop = document.getElementById("drawer-backdrop");
+      const drawerRoomCode = document.getElementById("drawer-room-code");
+      const toggleDemoPeer = document.getElementById("toggle-demo-peer");
+      const toggleExternalExit = document.getElementById("toggle-external-exit");
+
+      let draftGeneratedCode = "";
+
+      function showModalError(msg) {
+        if (!msg) {
+          syncErrorEl.textContent = "";
+          syncErrorEl.classList.remove("show");
+        } else {
+          syncErrorEl.textContent = msg;
+          syncErrorEl.classList.add("show");
+        }
+      }
+
+      function setConnecting(isBusy) {
+        startGeneratedBtn.disabled = isBusy;
+        joinSessionBtn.disabled = isBusy;
+        startGeneratedBtn.textContent = isBusy ? "Connecting..." : "Start Sync Session";
+        joinSessionBtn.textContent = isBusy ? "Connecting..." : "Open Session";
+      }
+
+      function openSyncModal() {
+        showModalError("");
+        setConnecting(false);
+        tabJoin.classList.add("active");
+        tabGenerate.classList.remove("active");
+        panelJoin.style.display = "flex";
+        panelGenerate.style.display = "none";
+        if (!hasWebCrypto()) {
+          generatedCodeEl.textContent = "------";
+          showModalError("Open this file via VS Code Live Server (localhost) or HTTPS so Web Crypto encryption can run.");
+        } else {
+          draftGeneratedCode = randomCode(6);
+          generatedCodeEl.textContent = draftGeneratedCode;
+        }
+        joinCodeInput.value = "";
+        syncModal.classList.add("open");
+        if (hasWebCrypto()) joinCodeInput.focus();
+      }
+
+      function closeSyncModal() {
+        adapter.leave("away");
+        syncModal.classList.remove("open");
+        showModalError("");
+        setConnecting(false);
+      }
+
+      document.getElementById("secret-ed-btn").addEventListener("click", openSyncModal);
+
+      document.getElementById("hub-brand").addEventListener("click", () => {
+        const now = Date.now();
+        hubState.titleTaps = hubState.titleTaps.filter((t) => now - t <= 1500);
+        hubState.titleTaps.push(now);
+        if (hubState.titleTaps.length >= 4) {
+          hubState.titleTaps = [];
+          openSyncModal();
+        }
+      });
+
+      document.getElementById("sync-modal-close").addEventListener("click", closeSyncModal);
+      syncModal.addEventListener("click", (e) => {
+        if (e.target === syncModal) closeSyncModal();
+      });
+
+      tabGenerate.addEventListener("click", () => {
+        tabGenerate.classList.add("active");
+        tabJoin.classList.remove("active");
+        panelGenerate.style.display = "flex";
+        panelJoin.style.display = "none";
+        showModalError("");
+      });
+
+      tabJoin.addEventListener("click", () => {
+        tabJoin.classList.add("active");
+        tabGenerate.classList.remove("active");
+        panelJoin.style.display = "flex";
+        panelGenerate.style.display = "none";
+        showModalError("");
+        joinCodeInput.focus();
+      });
+
+      document.getElementById("regen-code-btn").addEventListener("click", () => {
+        if (!hasWebCrypto()) return;
+        draftGeneratedCode = randomCode(6);
+        generatedCodeEl.textContent = draftGeneratedCode;
+      });
+
+      document.getElementById("copy-code-btn").addEventListener("click", async () => {
+        if (!draftGeneratedCode) return;
+        try {
+          await navigator.clipboard.writeText(draftGeneratedCode);
+          const btn = document.getElementById("copy-code-btn");
+          btn.textContent = "Copied";
+          setTimeout(() => { btn.textContent = "Copy"; }, 1200);
+        } catch {
+          showModalError("Could not copy automatically. Code: " + draftGeneratedCode);
+        }
+      });
+
+      function normalizeCode(val) {
+        return (val || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 20);
+      }
+
+      joinCodeInput.addEventListener("input", () => {
+        joinCodeInput.value = normalizeCode(joinCodeInput.value);
+      });
+
+      async function enterSession(code, enableDemo = false) {
+        if (!hasWebCrypto()) {
+          showModalError("Open via Live Server (http://127.0.0.1) or HTTPS for encryption.");
+          return;
+        }
+        showModalError("");
+        const normalized = normalizeCode(code);
+        if (normalized.length < 6) {
+          showModalError("Use a 6–20 character code (letters and numbers).");
+          return;
+        }
+
+        if (!enableDemo) setConnecting(true);
+
+        let roomHash, key;
+        try {
+          roomHash = await sha256Hex("ROOM:" + normalized);
+          key = await deriveRoomKey(normalized);
+        } catch {
+          setConnecting(false);
+          showModalError("Could not initialize encryption key.");
+          return;
+        }
+
+        let peerId = makeId();
+        if (!enableDemo) {
+          let timerId;
+          try {
+            const timeoutPromise = new Promise((_, reject) => {
+              timerId = setTimeout(
+                () => reject(new Error("Connection timed out (10s). Check internet, ad-blocker, or Firebase rules.")),
+                10000
+              );
+            });
+            const result = await Promise.race([adapter.join(roomHash), timeoutPromise]);
+            clearTimeout(timerId);
+            setConnecting(false);
+            if (!result.ok) {
+              showModalError(result.error || "Unable to join session.");
+              return;
+            }
+            peerId = result.uid;
+          } catch (err) {
+            clearTimeout(timerId);
+            adapter.leave("away");
+            setConnecting(false);
+            showModalError((err && err.message) || "Unable to join session.");
+            return;
+          }
+        } else {
+          adapter.leave("away");
+        }
+
+        session.roomCode = normalized;
+        session.roomHash = roomHash;
+        session.cryptoKey = key;
+        session.myPeerId = peerId;
+        session.demoPeerOn = enableDemo;
+        session.messages = [];
+        session.wipeMode = "exit";
+        session.peerTyping = false;
+        session.peerStatus = enableDemo ? "online" : "waiting";
+
+        toggleDemoPeer.checked = enableDemo;
+        drawerRoomCode.textContent = normalized;
+        syncWipeModeButtons();
+        updatePeerHeaderUI();
+
+        syncModal.classList.remove("open");
+        showModalError("");
+        setConnecting(false);
+        decoyView.style.display = "none";
+        chatView.classList.add("open");
+        session.view = "chat";
+        renderMessages();
+        startCountdownLoop();
+      }
+
+      startGeneratedBtn.addEventListener("click", () => enterSession(draftGeneratedCode, false));
+      joinSessionBtn.addEventListener("click", () => enterSession(joinCodeInput.value, false));
+
+      joinCodeInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); enterSession(joinCodeInput.value, false); }
+      });
+
+      document.getElementById("demo-peer-btn").addEventListener("click", () => {
+        const code = draftGeneratedCode || (hasWebCrypto() ? randomCode(6) : "DEMO26");
+        enterSession(code, true);
+      });
+
+      /* ---------- ADAPTER EVENTS ---------- */
+      adapter.onEvent(async (data) => {
+        if (session.view !== "chat" || session.demoPeerOn || !session.cryptoKey) return;
+
+        if (data.type === "peer_status") {
+          session.peerStatus = data.status;
+          if (data.status !== "online") session.peerTyping = false;
+          updatePeerHeaderUI();
+          return;
+        }
+
+        if (data.type === "typing") {
+          session.peerTyping = !!data.isTyping;
+          updateTypingUI();
+          return;
+        }
+
+        if (data.type === "wipe_mode") {
+          if (["exit", "30", "120"].includes(data.mode)) {
+            session.wipeMode = data.mode;
+            syncWipeModeButtons();
+            renderMessages();
+          }
+          return;
+        }
+
+        if (data.type === "message" && data.msg) {
+          if (session.messages.some((m) => m.id === data.msg.id)) return;
+          try {
+            const text = await decryptMessage(session.cryptoKey, data.msg.cipher, data.msg.iv);
+            session.messages.push({
+              id: data.msg.id,
+              senderId: data.msg.senderId,
+              text,
+              cipher: data.msg.cipher,
+              iv: data.msg.iv,
+              sentAt: data.msg.sentAt,
+              seenAt: data.msg.seenAt || null
+            });
+            session.messages.sort((a, b) => a.sentAt - b.sentAt);
+            session.peerTyping = false;
+            updateTypingUI();
+            renderMessages();
+            markIncomingSeenIfVisible();
+          } catch {}
+          return;
+        }
+
+        if (data.type === "seen" && Array.isArray(data.msgIds)) {
+          const ts = data.seenAt || adapter.now();
+          let changed = false;
+          session.messages.forEach((m) => {
+            if (data.msgIds.includes(m.id) && m.seenAt !== ts) {
+              m.seenAt = ts;
+              changed = true;
+            }
+          });
+          if (changed) renderMessages();
+          return;
+        }
+
+        if (data.type === "clear_seen" && Array.isArray(data.msgIds)) {
+          session.messages = session.messages.filter((m) => !data.msgIds.includes(m.id));
+          renderMessages();
+          return;
+        }
+
+        if (data.type === "delete_session") {
+          quickExit({ manual: false, alreadyDeleted: true });
+        }
+      });
+
+      /* ---------- UI HELPERS ---------- */
+      function updatePeerHeaderUI() {
+        peerDot.className = "status-dot";
+        if (session.demoPeerOn) {
+          peerDot.classList.add("online");
+          peerStatusText.textContent = "Demo peer active · Encrypted locally";
+          return;
+        }
+        if (session.peerStatus === "online") {
+          peerDot.classList.add("online");
+          peerStatusText.textContent = "Peer online · 2/2 connected";
+        } else if (session.peerStatus === "away") {
+          peerDot.classList.add("away");
+          peerStatusText.textContent = "Peer away / exited";
+        } else {
+          peerStatusText.textContent = "Waiting for peer to join...";
+        }
+      }
+
+      function updateTypingUI() {
+        typingBar.textContent = session.peerTyping
+          ? (session.demoPeerOn ? "Demo peer is typing..." : "Peer is typing...")
+          : "";
+      }
+
+      function formatClock(ts) {
+        return new Date(ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      }
+
+      function getWipeSeconds() {
+        if (session.wipeMode === "30") return 30;
+        if (session.wipeMode === "120") return 120;
+        return 0;
+      }
+
+      function currentClock() {
+        return session.demoPeerOn ? Date.now() : adapter.now();
+      }
+
+      function renderMessages() {
+        chatMessagesEl.textContent = "";
+        if (session.messages.length === 0) {
+          const note = document.createElement("div");
+          note.className = "chat-empty-note";
+          note.textContent = session.demoPeerOn
+            ? "Demo peer is ready. Send a message to test AES-GCM encryption, seen receipts, and quick exit."
+            : "Messages stay end-to-end encrypted and wait until seen before clearing.";
+          chatMessagesEl.appendChild(note);
+          return;
+        }
+
+        const wipeSecs = getWipeSeconds();
+        const now = currentClock();
+
+        session.messages.forEach((m) => {
+          const isMine = m.senderId === session.myPeerId;
+          const row = document.createElement("div");
+          row.className = "msg-row " + (isMine ? "mine" : "peer");
+
+          const bubble = document.createElement("div");
+          bubble.className = "msg-bubble";
+          bubble.textContent = m.text;
+
+          const meta = document.createElement("div");
+          meta.className = "msg-meta";
+          const timeSpan = document.createElement("span");
+          timeSpan.textContent = formatClock(m.sentAt);
+          meta.appendChild(timeSpan);
+
+          if (m.seenAt) {
+            const seenSpan = document.createElement("span");
+            if (wipeSecs > 0) {
+              const rem = Math.max(0, Math.ceil((m.seenAt + wipeSecs * 1000 - now) / 1000));
+              seenSpan.className = "msg-timer";
+              seenSpan.textContent = "Seen · " + rem + "s";
+            } else {
+              seenSpan.textContent = "Seen";
+            }
+            meta.appendChild(seenSpan);
+          } else if (isMine) {
+            const sentSpan = document.createElement("span");
+            sentSpan.textContent = "Sent";
+            meta.appendChild(sentSpan);
+          }
+
+          row.appendChild(bubble);
+          row.appendChild(meta);
+          chatMessagesEl.appendChild(row);
+        });
+
+        chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+      }
+
+      function markIncomingSeenIfVisible() {
+        if (session.view !== "chat" || document.hidden) return;
+        const unseenIds = session.messages
+          .filter((m) => m.senderId !== session.myPeerId && !m.seenAt)
+          .map((m) => m.id);
+        if (unseenIds.length === 0) return;
+        const now = currentClock();
+        session.messages.forEach((m) => {
+          if (unseenIds.includes(m.id)) m.seenAt = now;
+        });
+        renderMessages();
+        if (!session.demoPeerOn) {
+          adapter.sendSeen(unseenIds);
+        }
+      }
+
+      function startCountdownLoop() {
+        if (session.countdownHandle) clearInterval(session.countdownHandle);
+        session.countdownHandle = setInterval(() => {
+          if (session.view !== "chat") return;
+          const wipeSecs = getWipeSeconds();
+          if (wipeSecs <= 0) return;
+          const now = currentClock();
+          const hasSeen = session.messages.some((m) => m.seenAt !== null);
+          if (!hasSeen) return;
+
+          const expiredIds = [];
+          session.messages = session.messages.filter((m) => {
+            if (m.seenAt !== null && now >= m.seenAt + wipeSecs * 1000) {
+              expiredIds.push(m.id);
+              return false;
+            }
+            return true;
+          });
+
+          if (expiredIds.length > 0 && !session.demoPeerOn) {
+            adapter.sendClearSeen(expiredIds);
+          }
+          renderMessages();
+        }, 500);
+      }
+
+      function stopCountdownLoop() {
+        if (session.countdownHandle) {
+          clearInterval(session.countdownHandle);
+          session.countdownHandle = null;
+        }
+      }
+
+      function clearDemoTimers() {
+        if (session.demoSeenTimer) { clearTimeout(session.demoSeenTimer); session.demoSeenTimer = null; }
+        if (session.demoReplyTimer) { clearTimeout(session.demoReplyTimer); session.demoReplyTimer = null; }
+      }
+
+      async function handleSend() {
+        const text = chatInput.value.trim();
+        if (!text || !session.cryptoKey) return;
+
+        chatInput.value = "";
+        chatInput.style.height = "auto";
+        setTyping(false);
+
+        const encrypted = await encryptMessage(session.cryptoKey, text);
+        const msg = {
+          id: makeId(),
+          senderId: session.myPeerId,
+          text,
+          cipher: encrypted.cipher,
+          iv: encrypted.iv,
+          sentAt: currentClock(),
+          seenAt: null
+        };
+
+        session.messages.push(msg);
+        renderMessages();
+
+        if (session.demoPeerOn) {
+          scheduleDemoResponse(msg.id);
+        } else {
+          adapter.sendMessage({
+            id: msg.id,
+            senderId: msg.senderId,
+            cipher: msg.cipher,
+            iv: msg.iv,
+            sentAt: msg.sentAt
+          });
+        }
+      }
+
+      async function scheduleDemoResponse(sentId) {
+        clearDemoTimers();
+        session.demoSeenTimer = setTimeout(() => {
+          if (session.view !== "chat" || !session.demoPeerOn) return;
+          const target = session.messages.find((m) => m.id === sentId);
+          if (target && !target.seenAt) {
+            target.seenAt = Date.now();
+            renderMessages();
+          }
+          session.peerTyping = true;
+          updateTypingUI();
+
+          session.demoReplyTimer = setTimeout(async () => {
+            if (session.view !== "chat" || !session.demoPeerOn || !session.cryptoKey) return;
+            session.peerTyping = false;
+            updateTypingUI();
+            const replyText = DEMO_REPLIES[Math.floor(Math.random() * DEMO_REPLIES.length)];
+            const enc = await encryptMessage(session.cryptoKey, replyText);
+            const dec = await decryptMessage(session.cryptoKey, enc.cipher, enc.iv);
+            session.messages.push({
+              id: makeId(),
+              senderId: "demo-peer",
+              text: dec,
+              cipher: enc.cipher,
+              iv: enc.iv,
+              sentAt: Date.now(),
+              seenAt: null
+            });
+            renderMessages();
+            markIncomingSeenIfVisible();
+          }, 950);
+        }, 1100);
+      }
+
+      function setTyping(isTyping) {
+        if (session.demoPeerOn || session.isTypingSent === isTyping) return;
+        session.isTypingSent = isTyping;
+        adapter.sendTyping(isTyping);
+      }
+
+      chatInput.addEventListener("input", () => {
+        chatInput.style.height = "auto";
+        chatInput.style.height = Math.min(chatInput.scrollHeight, 116) + "px";
+        setTyping(chatInput.value.trim().length > 0);
+        if (session.typingSendTimer) clearTimeout(session.typingSendTimer);
+        session.typingSendTimer = setTimeout(() => setTyping(false), 1800);
+      });
+
+      chatInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSend(); }
+      });
+
+      document.getElementById("chat-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        handleSend();
+      });
+
+      /* ---------- DRAWER CONTROLS ---------- */
+      function syncWipeModeButtons() {
+        document.querySelectorAll("#wipe-mode-group .seg-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.wipe === session.wipeMode);
+        });
+      }
+
+      drawerRoomCode.addEventListener("click", async () => {
+        if (!session.roomCode) return;
+        try {
+          await navigator.clipboard.writeText(session.roomCode);
+          const original = session.roomCode;
+          drawerRoomCode.textContent = "COPIED";
+          setTimeout(() => { drawerRoomCode.textContent = session.roomCode || original; }, 1000);
+        } catch {}
+      });
+
+      document.getElementById("drawer-open-btn").addEventListener("click", () => drawerBackdrop.classList.add("open"));
+      document.getElementById("drawer-close-btn").addEventListener("click", () => drawerBackdrop.classList.remove("open"));
+      drawerBackdrop.addEventListener("click", (e) => {
+        if (e.target === drawerBackdrop) drawerBackdrop.classList.remove("open");
+      });
+
+      document.getElementById("wipe-mode-group").addEventListener("click", (e) => {
+        const btn = e.target.closest(".seg-btn");
+        if (!btn) return;
+        session.wipeMode = btn.dataset.wipe;
+        syncWipeModeButtons();
+        renderMessages();
+        if (!session.demoPeerOn) adapter.sendWipeMode(session.wipeMode);
+      });
+
+      toggleDemoPeer.addEventListener("change", async () => {
+        const enable = toggleDemoPeer.checked;
+        clearDemoTimers();
+        session.demoPeerOn = enable;
+        session.peerTyping = false;
+        updateTypingUI();
+        if (enable) {
+          adapter.leave("away");
+          session.peerStatus = "online";
+        } else {
+          session.peerStatus = "waiting";
+          session.messages = [];
+          renderMessages();
+          if (session.roomHash) {
+            const res = await adapter.join(session.roomHash);
+            if (res.ok) session.myPeerId = res.uid;
+          }
+        }
+        updatePeerHeaderUI();
+      });
+
+      toggleExternalExit.addEventListener("change", () => {
+        session.externalExit = toggleExternalExit.checked;
+      });
+
+      document.getElementById("clear-seen-btn").addEventListener("click", () => {
+        const seenIds = session.messages.filter((m) => m.seenAt !== null).map((m) => m.id);
+        session.messages = session.messages.filter((m) => m.seenAt === null);
+        if (seenIds.length > 0 && !session.demoPeerOn) adapter.sendClearSeen(seenIds);
+        renderMessages();
+        drawerBackdrop.classList.remove("open");
+      });
+
+      document.getElementById("delete-session-btn").addEventListener("click", () => {
+        if (!session.demoPeerOn) adapter.sendDeleteSession();
+        quickExit({ manual: false, alreadyDeleted: true });
+      });
+
+      /* ---------- INSTANT QUICK EXIT ---------- */
+      function quickExit({ manual = false, alreadyDeleted = false } = {}) {
+        drawerBackdrop.classList.remove("open");
+        syncModal.classList.remove("open");
+        chatView.classList.remove("open");
+        decoyView.style.display = "block";
+
+        chatInput.value = "";
+        chatInput.style.height = "auto";
+        stopCountdownLoop();
+        clearDemoTimers();
+        if (session.typingSendTimer) { clearTimeout(session.typingSendTimer); session.typingSendTimer = null; }
+        session.isTypingSent = false;
+        session.peerTyping = false;
+        typingBar.textContent = "";
+
+        if (!session.demoPeerOn && !alreadyDeleted) {
+          if (session.wipeMode === "exit") {
+            const seenIds = session.messages.filter((m) => m.seenAt !== null).map((m) => m.id);
+            if (seenIds.length > 0) adapter.sendClearSeen(seenIds);
+          }
+          adapter.leave("away");
+        }
+
+        session.messages = [];
+        session.roomCode = "";
+        session.roomHash = "";
+        session.cryptoKey = null;
+        session.demoPeerOn = false;
+        session.view = "decoy";
+        chatMessagesEl.textContent = "";
+
+        if (manual && session.externalExit) {
+          window.location.replace(EXTERNAL_EXIT_URL);
+        }
+      }
+
+      document.getElementById("chat-exit-btn").addEventListener("click", () => quickExit({ manual: true }));
+
+      let lastHeaderTap = 0;
+      chatHeader.addEventListener("click", (e) => {
+        if (e.target.closest("button")) return;
+        const now = Date.now();
+        if (now - lastHeaderTap <= 350) {
+          lastHeaderTap = 0;
+          quickExit({ manual: true });
+        } else {
+          lastHeaderTap = now;
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        if (drawerBackdrop.classList.contains("open")) drawerBackdrop.classList.remove("open");
+        else if (session.view === "chat") quickExit({ manual: true });
+        else if (syncModal.classList.contains("open")) closeSyncModal();
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && session.view === "chat") quickExit({ manual: false });
+        else if (!document.hidden && session.view === "chat") markIncomingSeenIfVisible();
+      });
+
+      window.addEventListener("pagehide", () => {
+        if (session.view === "chat") quickExit({ manual: false });
+      });
+    })();
+  </script>
+</body>
+</html>
